@@ -17,11 +17,9 @@ export default function Privacy() {
       <Section heading="Who we are">
         <p>
           {site.name} is developed and supported by {legal.company} (&ldquo;we&rdquo;,
-          &ldquo;us&rdquo;). Purchases are not made from us directly: {legal.merchantOfRecord} acts
-          as the Merchant of Record and is the seller of record for every order.
-          See{" "}
-          <a href="/terms/">Terms of Service</a> for what that means for your
-          purchase.
+          &ldquo;us&rdquo;). It is open source,
+          so you can check everything on this page against{" "}
+          <a href={site.repoUrl}>the source code</a>.
         </p>
       </Section>
 
@@ -36,40 +34,18 @@ export default function Privacy() {
 
       <Section heading="What the app connects to">
         <p>
-          There are exactly two outbound connections, both of which you can
-          verify with a network monitor:
+          There is exactly one outbound connection, which you can verify with a
+          network monitor:
         </p>
         <ul>
-          <li>
-            <strong>Licence activation</strong> — when you enter a licence key,
-            the key and a device label (your Mac&rsquo;s computer name) are sent to{" "}
-            <code>{endpoints.licence}</code> so Polar can activate and later
-            revalidate it. The result is stored in your macOS Keychain and never
-            transmitted anywhere else.
-          </li>
           <li>
             <strong>Update check</strong> — the app requests{" "}
             <code>{endpoints.updates}</code> to see whether a newer version
             exists. This is a plain file download. Like any web request it leaves
             your IP address and user agent in our hosting provider&rsquo;s standard
-            server logs; we do not tie those logs to a licence or a person.
+            server logs; we do not tie those logs to a person.
           </li>
         </ul>
-        <p>
-          During the {site.trialDays}-day trial the app makes no licence request
-          at all, because there is no key to check.
-        </p>
-      </Section>
-
-      <Section heading="Payments">
-        <p>
-          Checkout, payment details, tax and invoicing are handled entirely by
-          Polar. We never see or store your card number. From Polar we receive
-          the order record and the email address you bought with, which we use
-          only to answer support requests and to send you a licence key. Polar
-          processes that data under its own privacy policy at{" "}
-          <a href="https://polar.sh/legal/privacy">polar.sh/legal/privacy</a>.
-        </p>
       </Section>
 
       <Section heading="This website">
@@ -83,13 +59,11 @@ export default function Privacy() {
 
       <Section heading="Data retention and your rights">
         <p>
-          The only personal data we hold is the order and support correspondence
-          described above. You can ask us to tell you what we hold, to correct
+          The only personal data we hold is correspondence you send us.
+          You can ask us to tell you what we hold, to correct
           it, or to delete it — email{" "}
           <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we
-          will respond within 30 days. Deleting your order record may make it
-          impossible for us to honour a refund or reissue a lost key, so we will
-          say so before acting.
+          will respond within 30 days.
         </p>
       </Section>
 

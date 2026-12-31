@@ -1,10 +1,10 @@
 import { site } from "@/lib/site";
-import BuyButton from "./BuyButton";
+import GitHubButton from "./GitHubButton";
 
 const links = [
   { href: "#features", label: "Features" },
   { href: "#actions", label: "Actions" },
-  { href: "#pricing", label: "Pricing" },
+  { href: "#open-source", label: "Open source" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -37,7 +37,7 @@ export default function Nav() {
               </li>
             ))}
           </ul>
-          <BuyButton medium="nav" size="sm" />
+          <GitHubButton size="sm" label="GitHub" />
         </div>
       </nav>
     </header>

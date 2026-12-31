@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
-import BuyButton from "./BuyButton";
 import DownloadButton from "./DownloadButton";
+import GitHubButton from "./GitHubButton";
 import Kbd from "./Kbd";
 
 export default function Hero() {
@@ -25,12 +25,11 @@ export default function Hero() {
 
       <div className="mt-10 flex flex-wrap items-center gap-4">
         <DownloadButton size="lg" />
-        <BuyButton medium="hero" size="lg" />
+        <GitHubButton size="lg" />
       </div>
 
       <p className="mt-6 text-sm text-gray-400">
-        macOS {site.minMacOS}+ · Apple Silicon &amp; Intel · {site.trialDays}
-        -day trial, no card required
+        macOS {site.minMacOS}+ · Apple Silicon &amp; Intel · Free and open source
       </p>
     </section>
   );

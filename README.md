@@ -1,6 +1,6 @@
 # homerun-website
 
-**HomeRun** の販売用ランディングページ。CrossLayer LLC 名義で `homerun.crosslayer.co.jp` に公開する。
+**HomeRun** のランディングページ。CrossLayer LLC 名義で `homerun.crosslayer.co.jp` に公開する。
 
 HomeRun は「ホームポジションのまま、コンピュータの中を走り回る」をコンセプトにした
 macOS 向けのキーボードファーストなファイルブラウザ（`../HomeRun`, Tauri v2 + React）。
@@ -29,14 +29,14 @@ src/
   app/
     layout.tsx          メタデータ・OGP・JSON-LD (SoftwareApplication)
     page.tsx            LP 本体（各セクションを並べるだけ）
-    thanks/page.tsx     Polar の Success URL。noindex
+    privacy/page.tsx    プライバシーポリシー
     globals.css         CrossLayer 共通トークン + キーキャップ/歩行アニメ
   lib/
-    site.ts             価格・URL・数値の唯一の出どころ。TODO(release) はここだけ
+    site.ts             URL・数値の唯一の出どころ。TODO(release) はここだけ
     assets.ts           画像/動画パス。null = 未提供 → CSS モックにフォールバック
     features.ts         機能 5 種・同梱アクション・FAQ のデータ
-  components/           Nav Hero Demo Features Actions MacNative Config Pricing FAQ Footer
-                        + Kbd BuyButton DownloadButton AppWindow MediaFrame
+  components/           Nav Hero Demo Features Actions MacNative Config OpenSource FAQ Footer
+                        + Kbd GitHubButton DownloadButton AppWindow MediaFrame
 public/CNAME            homerun.crosslayer.co.jp
 ```
 
@@ -44,13 +44,11 @@ public/CNAME            homerun.crosslayer.co.jp
 
 | やりたいこと | 触るファイル |
 |---|---|
-| 価格・URL・トライアル日数などを変える | `src/lib/site.ts` **だけ** |
+| URL・バージョンなどを変える | `src/lib/site.ts` **だけ** |
 | 画像・動画を差し込む | `src/lib/assets.ts` **だけ**（`public/` に置いた上で） |
 | 機能の説明文・キーバインド・FAQ を直す | `src/lib/features.ts` |
 | 見た目を直す | `src/components/*` |
 
-- **Buy ボタンは必ず `<BuyButton medium="..." />` を使う。** 直接 `<a href>` を書かないこと。
-  UTM（`utm_source=lp` + 設置場所ごとの `utm_medium`）が付かなくなる。計測は後から遡れない
 - **素材の有無を分岐するのは `MediaFrame` 1 か所だけ。** 各セクションで `assets.x ? ... : ...` を
   書かない。素材が届いたときに触るのが `assets.ts` だけで済まなくなる
 
@@ -64,8 +62,10 @@ Cloudflare の Next.js フレームワークプリセットは **使ってはい
 あれは OpenNext で SSR を Workers 上に載せる仕組みで、`.next/standalone` を要求するが、
 このサイトは `output: "export"` なのでそれを生成しない（デプロイが必ず失敗する）。
 
-**DNS と Polar が未設定なので、今 push しても売れる状態にはならない。**
-公開手順は `RELEASE-CHECKLIST.md` に従うこと。
+**`main` に push すると自動で公開される。** 公開する前に、次の順で済ませること。
+
+1. HomeRun から試用期限を外した版をリリースし、`src/lib/site.ts` の `version` を合わせる
+2. `tomohiron907/HomeRun` をパブリックにする（非公開のままだと GitHub へのリンクが 404 になる）
 
 ## ドキュメント
 
