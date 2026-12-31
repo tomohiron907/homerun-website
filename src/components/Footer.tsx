@@ -12,7 +12,7 @@ export default function Footer() {
             A keyboard-first file browser for macOS.
           </p>
           <p className="mt-6 text-sm text-gray-400">
-            © 2026 {site.vendor}. All rights reserved.
+            © 2026 {site.vendor}. Released under the {site.license} licence.
           </p>
         </div>
 
@@ -27,18 +27,10 @@ export default function Footer() {
           </li>
           <li>
             <a
-              href={`mailto:${site.supportEmail}`}
+              href={site.repoUrl}
               className="text-gray-500 transition-colors hover:text-gray-900"
             >
-              Support
-            </a>
-          </li>
-          <li>
-            <a
-              href={site.customerPortalUrl}
-              className="text-gray-500 transition-colors hover:text-gray-900"
-            >
-              Manage your licence
+              GitHub
             </a>
           </li>
           <li>
@@ -47,26 +39,6 @@ export default function Footer() {
               className="text-gray-500 transition-colors hover:text-gray-900"
             >
               Privacy
-            </a>
-          </li>
-          <li>
-            <a
-              href="/terms/"
-              className="text-gray-500 transition-colors hover:text-gray-900"
-            >
-              Terms
-            </a>
-          </li>
-          <li>
-            {/* Statutory Japanese disclosure — labelled in Japanese on purpose,
-                since anyone who needs it is looking for this exact string.
-                (探している人はこの文字列で探すので日本語のまま置く) */}
-            <a
-              href="/legal/tokushoho/"
-              lang="ja"
-              className="text-gray-500 transition-colors hover:text-gray-900"
-            >
-              特定商取引法に基づく表記
             </a>
           </li>
         </ul>

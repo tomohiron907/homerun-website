@@ -4,7 +4,7 @@ import { assets } from "@/lib/assets";
 import "./globals.css";
 
 const description =
-  "A keyboard-first file browser for macOS. Navigate with h j k l, jump anywhere in two keystrokes, and never leave the home row. Signed, notarized, and a one-time purchase.";
+  "A keyboard-first file browser for macOS. Navigate with h j k l, jump anywhere in two keystrokes, and never leave the home row. Free and open source.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -52,6 +52,8 @@ const jsonLd = {
   softwareVersion: site.version,
   description,
   url: site.url,
+  license: site.licenseUrl,
+  isAccessibleForFree: true,
   publisher: {
     "@type": "Organization",
     name: site.vendor,
@@ -59,10 +61,9 @@ const jsonLd = {
   },
   offers: {
     "@type": "Offer",
-    price: String(site.price.amount),
-    priceCurrency: site.price.currency,
+    price: "0",
+    priceCurrency: "USD",
     url: site.url,
-    category: "One-time purchase",
   },
 };
 

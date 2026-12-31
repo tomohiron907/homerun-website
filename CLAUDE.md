@@ -6,7 +6,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # homerun-website
 
-HomeRun (macOS 向けキーボードファーストなファイルブラウザ) の販売用ランディングページ。
+HomeRun (macOS 向けキーボードファーストなファイルブラウザ) のランディングページ。
 `homerun.crosslayer.co.jp` で Cloudflare Workers に静的配信する（`next build` → `out/`）。
 Worker は `wrangler.jsonc` の `assets` で `out/` をそのまま配信するだけの構成。
 **OpenNext (`@opennextjs/cloudflare`) は使わない** — `output: "export"` は
@@ -16,12 +16,11 @@ Worker は `wrangler.jsonc` の `assets` で `out/` をそのまま配信する�
 
 - **LP 上の文言はすべて英語**。英語圏の macOS パワーユーザーが対象。
   リポジトリ内のドキュメント (`ASSETS.md` / `RELEASE-CHECKLIST.md` / 本ファイル) は日本語。
-- **外部 URL・価格・数値は `src/lib/site.ts` に集約**。コンポーネントに直書きしない。
+- **外部 URL・数値は `src/lib/site.ts` に集約**。コンポーネントに直書きしない。
 - **画像 / 動画のパスは `src/lib/assets.ts` に集約**。`null` の間は `MediaFrame` が
   CSS モックを描画するので、素材が無くてもページは壊れない。
 - 未確定の値には `// TODO(release):` を付ける。`grep -rn "TODO(release)" src` が
   リリース前作業の一覧になる (`RELEASE-CHECKLIST.md` と対応)。
-- Buy ボタンは必ず `buyUrl("<設置場所>")` を通す。UTM は後から計測できないので最初から入れる。
 - 秘密情報 (Apple ID / 署名鍵 / パスワード) は**このリポジトリに一切書かない**。
 - **`package-lock.json` はビルド環境と同じ npm で生成する**。Cloudflare は
   `.node-version`(22.16.0) に同梱の **npm 10.9.2** で `npm ci` を走らせる。

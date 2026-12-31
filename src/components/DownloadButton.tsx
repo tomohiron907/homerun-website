@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { downloadUrl } from "@/lib/site";
 
 type DownloadButtonProps = {
   size?: "sm" | "md" | "lg";
@@ -17,10 +17,10 @@ export default function DownloadButton({
 }: DownloadButtonProps) {
   return (
     <a
-      href={site.downloadUrl}
-      className={`inline-flex items-center justify-center rounded-full border border-gray-900 font-medium text-gray-900 transition-colors hover:bg-gray-900 hover:text-white ${sizes[size]}`}
+      href={downloadUrl}
+      className={`inline-flex items-center justify-center rounded-full border border-gray-900 bg-gray-900 font-medium text-white transition-colors hover:bg-white hover:text-gray-900 ${sizes[size]}`}
     >
-      {label ?? `Download free trial`}
+      {label ?? "Download for macOS"}
     </a>
   );
 }

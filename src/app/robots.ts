@@ -12,8 +12,6 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // The post-checkout page is per-customer noise, not content. (決済後ページは検索対象外)
-      disallow: "/thanks/",
     },
     sitemap: `${site.url}/sitemap.xml`,
   };

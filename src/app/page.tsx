@@ -5,7 +5,7 @@ import Features from "@/components/Features";
 import Actions from "@/components/Actions";
 import MacNative from "@/components/MacNative";
 import Config from "@/components/Config";
-import Pricing from "@/components/Pricing";
+import OpenSource from "@/components/OpenSource";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 
@@ -20,7 +20,7 @@ export default function Home() {
         <Actions />
         <MacNative />
         <Config />
-        <Pricing />
+        <OpenSource />
         <FAQ />
       </main>
       <Footer />

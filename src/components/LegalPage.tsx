@@ -3,12 +3,10 @@ import Footer from "./Footer";
 import { legal } from "@/lib/site";
 
 /**
- * Shared shell for Privacy / Terms / 特定商取引法. These pages are read rarely
- * but scrutinised when they are (Polar's review, and customers deciding whether
- * to trust a one-person vendor), so they get the same typography as the LP
- * rather than looking like an afterthought.
- * (法務ページは読まれる頻度は低いが、読まれるときは審査や信頼判断の場面なので
- *  LP と同じ体裁にしておく)
+ * Shell for the privacy policy. It is read rarely, but by people deciding whether
+ * to trust the app, so it gets the same typography as the LP rather than looking
+ * like an afterthought.
+ * (読まれる頻度は低いが、読まれるのは信頼できるか判断する場面なのでLPと同じ体裁にする)
  */
 export default function LegalPage({
   title,

@@ -1,5 +1,3 @@
-import { site } from "./site";
-
 /**
  * All copy below is derived from the shipping app, not aspiration:
  * ../HomeRun/config/default_config.toml is the canonical keybinding source.
@@ -127,23 +125,19 @@ export const faqs: Faq[] = [
   },
   {
     q: "Why isn't it on the Mac App Store?",
-    a: "Selling directly means no 30% cut and no sandbox restrictions on a tool whose entire job is reaching across your file system. The app is signed with an Apple Developer ID and notarized by Apple, so it opens without warnings, and updates are delivered in-app.",
+    a: "The App Store requires a sandbox, and HomeRun's entire job is reaching across your file system. The app is signed with an Apple Developer ID and notarized by Apple, so it opens without warnings, and updates are delivered in-app.",
   },
   {
-    q: "How does the license work?",
-    a: `One payment, ${site.price.display}, no subscription. Your license key activates up to ${site.activationLimit} Macs, and you can deactivate a machine yourself from the customer portal when you replace it. Updates are included.`,
+    q: "Is it really free?",
+    a: "Yes. HomeRun is open source under the MIT licence. There is no paid version, no trial period and no account.",
   },
   {
     q: "Does it work offline?",
-    a: "Yes. The license is checked periodically when you happen to be online, and keeps working for 30 days without any connection at all. A flight, a train, or a week off the grid will not lock you out of your own file browser.",
+    a: "Yes. The only thing HomeRun uses the network for is checking for updates, and it carries on normally when it cannot.",
   },
   {
     q: "Which Macs are supported?",
     a: "macOS 12 Monterey and later, on both Apple Silicon and Intel. The download is a universal binary.",
-  },
-  {
-    q: "Can I try it first?",
-    a: `Yes — ${site.trialDays} days, no credit card, no account. Download the DMG and start using it.`,
   },
   {
     q: "Is this about baseball?",

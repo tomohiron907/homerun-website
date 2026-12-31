@@ -1,5 +1,6 @@
 import { faqs } from "@/lib/features";
-import BuyButton from "./BuyButton";
+import GitHubButton from "./GitHubButton";
+import { site } from "@/lib/site";
 
 export default function FAQ() {
   return (
@@ -27,9 +28,16 @@ export default function FAQ() {
         </dl>
 
         <div className="mt-16 flex flex-wrap items-center gap-6">
-          <BuyButton medium="faq" size="lg" />
+          <GitHubButton size="lg" />
           <p className="text-sm text-gray-400">
-            Still unsure? Try it for free first — the trial is the full app.
+            Something else?{" "}
+            <a
+              href={site.issuesUrl}
+              className="text-gray-900 underline underline-offset-4"
+            >
+              Open an issue
+            </a>
+            .
           </p>
         </div>
       </div>
