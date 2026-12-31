@@ -5,7 +5,7 @@ export const site = {
   url: "https://homerun.crosslayer.co.jp",
   // Never point this at 1.1.0 or earlier: those builds still ask for a licence key.
   // (1.1.0以前はライセンスキーを求めるため、指定しないこと)
-  version: "1.3.0",
+  version: "1.4.0",
   license: "MIT",
   repoUrl: "https://github.com/tomohiron907/HomeRun",
   licenseUrl: "https://github.com/tomohiron907/HomeRun/blob/main/LICENSE",
