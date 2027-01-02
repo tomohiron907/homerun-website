@@ -15,22 +15,30 @@ export default function ClipPlayer({ clip, alt }: { clip: Clip; alt: string }) {
   const choice = useRef<"play" | "pause" | null>(null);
   const [playing, setPlaying] = useState(false);
 
-  useEffect(() => {
+  const visible = useRef(false);
+
+  function sync() {
     const video = ref.current;
     if (!video) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const wanted =
+      choice.current === "play" ||
+      (choice.current === null && !reduced.matches);
+    if (visible.current && wanted) {
+      // Rejected when the browser blocks autoplay; the poster stays up.
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }
 
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        const wanted =
-          choice.current === "play" ||
-          (choice.current === null && !reduced.matches);
-        if (entry.isIntersecting && wanted) {
-          // Rejected when the browser blocks autoplay; the poster stays up.
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
+        visible.current = entry.isIntersecting;
+        sync();
       },
       { threshold: 0.35 },
     );
@@ -38,16 +46,28 @@ export default function ClipPlayer({ clip, alt }: { clip: Clip; alt: string }) {
     return () => observer.disconnect();
   }, []);
 
-  function toggle() {
-    const video = ref.current;
-    if (!video) return;
-    if (video.paused) {
-      choice.current = "play";
-      video.play().catch(() => {});
-    } else {
-      choice.current = "pause";
-      video.pause();
+  /**
+   * Cloudflare's static assets ignore Range requests, and some versions of
+   * Safari refuse to stream a video without them. Hand over the whole file.
+   * (Range非対応の配信だと再生できないSafariがあるため、全体を読み込んで渡す)
+   */
+  async function loadWhole() {
+    try {
+      const response = await fetch(clip.video);
+      const video = ref.current;
+      if (!response.ok || !video) return;
+      video.src = URL.createObjectURL(await response.blob());
+      sync();
+    } catch {
+      // Offline or blocked: the poster stays up.
     }
+  }
+
+  function toggle() {
+    choice.current = ref.current?.paused ? "play" : "pause";
+    // The button can be reached while less than a third of the clip is showing.
+    visible.current = true;
+    sync();
   }
 
   return (
@@ -66,7 +86,7 @@ export default function ClipPlayer({ clip, alt }: { clip: Clip; alt: string }) {
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       >
-        <source src={clip.video} type="video/mp4" />
+        <source src={clip.video} type="video/mp4" onError={loadWhole} />
       </video>
       <button
         type="button"
