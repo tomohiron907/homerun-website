@@ -17,6 +17,8 @@ export default function ClipPlayer({ clip, alt }: { clip: Clip; alt: string }) {
 
   const visible = useRef(false);
 
+  const loading = useRef(false);
+
   function sync() {
     const video = ref.current;
     if (!video) return;
@@ -24,11 +26,34 @@ export default function ClipPlayer({ clip, alt }: { clip: Clip; alt: string }) {
     const wanted =
       choice.current === "play" ||
       (choice.current === null && !reduced.matches);
-    if (visible.current && wanted) {
+    if (!visible.current || !wanted) {
+      video.pause();
+    } else if (video.src) {
       // Rejected when the browser blocks autoplay; the poster stays up.
       video.play().catch(() => {});
     } else {
-      video.pause();
+      load(video);
+    }
+  }
+
+  /**
+   * Cloudflare's static assets ignore Range requests, and Safari stalls on a
+   * video streamed without them, with no error to react to. The clips are under
+   * 1 MB, so fetch the whole file and play that.
+   * (Range非対応の配信だとSafariはエラーも出さずに止まるため、全体を読み込んでから渡す)
+   */
+  async function load(video: HTMLVideoElement) {
+    if (loading.current) return;
+    loading.current = true;
+    try {
+      const response = await fetch(clip.video);
+      if (!response.ok) return;
+      video.src = URL.createObjectURL(await response.blob());
+      sync();
+    } catch {
+      // Offline or blocked: the poster stays up, and the button tries again.
+    } finally {
+      loading.current = false;
     }
   }
 
@@ -43,25 +68,13 @@ export default function ClipPlayer({ clip, alt }: { clip: Clip; alt: string }) {
       { threshold: 0.35 },
     );
     observer.observe(video);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (video.src) URL.revokeObjectURL(video.src);
+    };
+    // The handlers only read refs and the clip, which never changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  /**
-   * Cloudflare's static assets ignore Range requests, and some versions of
-   * Safari refuse to stream a video without them. Hand over the whole file.
-   * (Range非対応の配信だと再生できないSafariがあるため、全体を読み込んで渡す)
-   */
-  async function loadWhole() {
-    try {
-      const response = await fetch(clip.video);
-      const video = ref.current;
-      if (!response.ok || !video) return;
-      video.src = URL.createObjectURL(await response.blob());
-      sync();
-    } catch {
-      // Offline or blocked: the poster stays up.
-    }
-  }
 
   function toggle() {
     choice.current = ref.current?.paused ? "play" : "pause";
@@ -85,9 +98,7 @@ export default function ClipPlayer({ clip, alt }: { clip: Clip; alt: string }) {
         preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-      >
-        <source src={clip.video} type="video/mp4" onError={loadWhole} />
-      </video>
+      />
       <button
         type="button"
         onClick={toggle}
