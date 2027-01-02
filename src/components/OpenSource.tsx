@@ -6,7 +6,7 @@ const points = [
   "Free to use, at home and at work",
   "No account, no licence key, no trial",
   "Read, change and share the source",
-  "Universal binary — Apple Silicon and Intel",
+  "No analytics and no telemetry",
   "Signed, notarized, and stapled by Apple",
   "Updates delivered in-app",
 ];

@@ -17,10 +17,10 @@ export default function Hero() {
       </h1>
 
       <p className="mt-8 max-w-2xl text-lg leading-relaxed text-gray-500">
-        HomeRun is a file browser you drive entirely from the keyboard. Move
-        with <Kbd>h</Kbd> <Kbd>j</Kbd> <Kbd>k</Kbd> <Kbd>l</Kbd>, jump to any
-        directory in two keystrokes, and fuzzy-find anything on your disk —
-        without your hands ever leaving the home row.
+        HomeRun lives in the menu bar. Press a global hotkey to bring it up, go
+        where you need with <Kbd>h</Kbd> <Kbd>j</Kbd> <Kbd>k</Kbd> <Kbd>l</Kbd>,
+        and press the hotkey again to hide it. You never have to reach for the
+        mouse.
       </p>
 
       <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -29,7 +29,7 @@ export default function Hero() {
       </div>
 
       <p className="mt-6 text-sm text-gray-400">
-        macOS {site.minMacOS}+ · Apple Silicon &amp; Intel · Free and open source
+        macOS {site.minMacOS}+ · Tested on Apple silicon · Free and open source
       </p>
     </section>
   );

@@ -8,85 +8,119 @@ export type Shortcut = {
   label: string;
 };
 
+/** Shown under the opening clip. */
+export const navigationKeys: Shortcut[] = [
+  { keys: ["h"], label: "Parent folder" },
+  { keys: ["j"], label: "Down" },
+  { keys: ["k"], label: "Up" },
+  { keys: ["l"], label: "Enter folder or open file" },
+];
+
 export type Feature = {
   /** Matches a key in `assets.features`. */
   id: string;
-  number: string;
   title: string;
-  subtitle: string;
   body: string;
+  /** Describes the clip for people who cannot see it. */
+  alt: string;
   shortcuts: Shortcut[];
 };
 
+/** Same order and claims as the HomeRun README; change the two together. */
 export const features: Feature[] = [
   {
-    id: "navigation",
-    number: "01",
-    title: "Home-row navigation",
-    subtitle: "Your hands never move",
-    body: "Move through directories with the same four keys you already use in Vim. Left goes up a level, right goes in, up and down walk the list. Open anything in its default app without reaching for the trackpad.",
-    shortcuts: [
-      { keys: ["h"], label: "Parent directory" },
-      { keys: ["j"], label: "Next item" },
-      { keys: ["k"], label: "Previous item" },
-      { keys: ["l"], label: "Enter directory" },
-      { keys: ["Enter"], label: "Open in default app" },
-      { keys: ["/"], label: "Focus search" },
-    ],
+    id: "rank",
+    title: "The folders you use most rise to the top",
+    body: "HomeRun remembers which folders you open and how recently. The ones you keep going back to move up the list by themselves, so they are only a key or two away. This is on for your home and Documents folders, and you can turn it on for any other.",
+    alt: "Opening the Projects folder moves it from fourth place to the top of the list",
+    shortcuts: [],
   },
   {
-    id: "jump",
-    number: "02",
-    title: "Jump anywhere",
-    subtitle: "Two keystrokes to any corner of your disk",
-    body: "Press g followed by a single key to land in a directory you configured. Everywhere else, frecency sorting quietly pushes the folders you actually use to the top — the same frequency-plus-recency ranking your shell autojump uses, kept in a local JSON file.",
+    id: "stack",
+    title: "Collect files as you go, paste once",
+    body: "Each copy adds to a tray instead of replacing the last one. Pick up files from as many folders as you like, then drop them all with a single paste.",
+    alt: "Copying three photos and a PDF from two folders, then pasting all four into a third",
     shortcuts: [
-      { keys: ["g", "h"], label: "Home" },
-      { keys: ["g", "w"], label: "Downloads" },
-      { keys: ["g", "d"], label: "Documents" },
-      { keys: ["g", "c"], label: "~/.config" },
+      { keys: ["⌘", "C"], label: "Add to the tray" },
+      { keys: ["⌘", "X"], label: "Cut" },
+      { keys: ["⌘", "V"], label: "Paste everything" },
     ],
   },
   {
     id: "find",
-    number: "03",
-    title: "Find, don't browse",
-    subtitle: "Fuzzy matching over your whole home directory",
-    body: "Filter the current directory as you type, or open a global fuzzy finder powered by the same matching engine that drives modern Rust pickers. History and favorites are a keystroke away, and cloud drives appear in favorites only while they are actually mounted.",
+    title: "Find any file, then look inside",
+    body: "Fuzzy-find across your home folder with a few letters of the name. Then preview images, PDFs and text without opening another app.",
+    alt: "Typing dash in the fuzzy finder, jumping to dashboard.png and previewing it",
     shortcuts: [
-      { keys: ["⌘", "F"], label: "Filter this directory" },
-      { keys: ["⌘", "⇧", "F"], label: "Global fuzzy finder" },
-      { keys: ["⌘", "Y"], label: "History" },
+      { keys: ["⌘", "⇧", "F"], label: "Fuzzy finder" },
+      { keys: ["Space"], label: "Preview" },
+    ],
+  },
+  {
+    id: "jump",
+    title: "Jump anywhere, and back again",
+    body: "Press g and a key to jump to a folder you chose. Favorites list iCloud Drive, Google Drive and OneDrive next to your local folders, and history lists the folders you have been working in.",
+    alt: "Jumping to Downloads, opening Google Drive from favorites, then returning to an earlier folder from history",
+    shortcuts: [
+      { keys: ["g", "w"], label: "Downloads" },
+      { keys: ["g", "d"], label: "Documents" },
       { keys: ["⌘", "G"], label: "Favorites" },
+      { keys: ["⌘", "Y"], label: "History" },
     ],
   },
   {
-    id: "preview",
-    number: "04",
-    title: "See without leaving",
-    subtitle: "Preview, columns, thumbnails",
-    body: "Quick Look any file with the space bar, exactly as you would in Finder. Flip to a thumbnail grid for photos, or use the Miller column view to hold three levels of hierarchy in view at once. Lists are virtualized, so a directory with fifty thousand files scrolls like an empty one.",
-    shortcuts: [
-      { keys: ["Space"], label: "Quick Look" },
-      { keys: ["Tab"], label: "Toggle grid view" },
-      { keys: ["⌘", "P"], label: "Copy path" },
-    ],
+    id: "grid",
+    title: "See every picture at once",
+    body: "Switch the folder to a thumbnail grid. The same four keys still work, now in four directions.",
+    alt: "Switching a folder of photos to a grid and moving around it",
+    shortcuts: [{ keys: ["Tab"], label: "Toggle grid view" }],
+  },
+];
+
+export type MoreFeature = {
+  title: string;
+  body: string;
+  keys?: string[];
+};
+
+export const moreFeatures: MoreFeature[] = [
+  {
+    title: "Select several items",
+    keys: ["v"],
+    body: "Mark items one by one with v, or a range with shift+j and shift+k. Then copy, cut or delete them together.",
   },
   {
-    id: "fileops",
-    number: "05",
-    title: "Do the work in place",
-    subtitle: "Copy, move, rename, create, drag out",
-    body: "Every file operation is a shortcut. Copies run in the background with progress and conflict resolution. New files and folders are created inline, in the list, with the name field already focused. And you can still drag a selection straight out into any other app when that is genuinely faster.",
-    shortcuts: [
-      { keys: ["⌘", "C"], label: "Copy" },
-      { keys: ["⌘", "X"], label: "Cut" },
-      { keys: ["⌘", "V"], label: "Paste" },
-      { keys: ["⌘", "R"], label: "Rename" },
-      { keys: ["⌘", "⌫"], label: "Move to Trash" },
-      { keys: ["⌘", "N"], label: "New file" },
-      { keys: ["⌘", "⇧", "N"], label: "New folder" },
-    ],
+    title: "Context menu",
+    keys: ["⌘", "J"],
+    body: "Sort the folder, add it to favorites, give it a color or set its jump key, without opening the config file.",
+  },
+  {
+    title: "File operations",
+    keys: ["⌘", "R"],
+    body: "Rename, create files and folders, and move to Trash from the keyboard. New items are named right in the list.",
+  },
+  {
+    title: "Filter as you type",
+    keys: ["⌘", "F"],
+    body: "Narrow down the current folder to the names that match.",
+  },
+  {
+    title: "AirDrop",
+    keys: ["⌘", "I"],
+    body: "Share the selected item with a nearby device.",
+  },
+  {
+    title: "Open in your terminal",
+    keys: ["⌘", "T"],
+    body: "Open the current folder in Terminal, iTerm, Warp, Ghostty or another terminal you set.",
+  },
+  {
+    title: "Drag and drop",
+    body: "Drag to and from other apps, several files at a time, for the moments when the mouse is faster.",
+  },
+  {
+    title: "Signed and notarized",
+    body: "HomeRun is signed with an Apple Developer ID and notarized by Apple. It updates itself when you agree to it.",
   },
 ];
 
@@ -117,11 +151,11 @@ export const faqs: Faq[] = [
   },
   {
     q: "Do I need to know Vim?",
-    a: "No. If you do, the muscle memory carries over on day one. If you do not, the four navigation keys are the only thing you have to learn, and every other shortcut mirrors the macOS convention you already use — ⌘C, ⌘V, ⌘R, space for Quick Look.",
+    a: "No. If you do, the muscle memory carries over on day one. If you do not, the four navigation keys are the main thing to learn, and the arrow keys work too. Many of the rest are ones you already use, such as ⌘C, ⌘V and space to preview.",
   },
   {
     q: "Can I change the keybindings?",
-    a: "All of them. Keybindings, jump targets, favorites, per-directory sort order, folder colors, and which terminal ⌘T opens all live in a single readable TOML file at ~/.config/HomeRun/config.toml.",
+    a: "Yes, apart from h j k l, which are fixed. The global hotkey, the other shortcuts, jump targets and favorites all live in one TOML file at ~/.config/HomeRun/config.toml.",
   },
   {
     q: "Why isn't it on the Mac App Store?",
@@ -137,7 +171,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Which Macs are supported?",
-    a: "macOS 12 Monterey and later, on both Apple Silicon and Intel. The download is a universal binary.",
+    a: "macOS 12 Monterey and later. HomeRun is developed and tested on Apple silicon. The download is a universal build that includes Intel, but it has not been tested on an Intel Mac.",
   },
   {
     q: "Is this about baseball?",

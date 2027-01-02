@@ -1,8 +1,12 @@
 import { assets } from "@/lib/assets";
-import { MockHint } from "./AppWindow";
 import { bundledActions } from "@/lib/features";
 import MediaFrame from "./MediaFrame";
 import { KeyCombo } from "./Kbd";
+
+const exampleScript = `#!/bin/bash
+# ~/.config/HomeRun/actions/resize_for_web.sh
+sips -Z 1200 "$1" --out "\${1%.png}-web.png" >/dev/null
+echo "Resized for web"`;
 
 export default function Actions() {
   return (
@@ -19,12 +23,30 @@ export default function Actions() {
           <code className="font-mono text-sm text-gray-900">
             ~/.config/HomeRun/actions/
           </code>{" "}
-          and it shows up in the actions menu. Select any file, press{" "}
-          <KeyCombo keys={["⌘", "⇧", "X"]} />, and the script runs with your
-          selection as its argument. No plugin API to learn, no rebuild.
+          and it joins the actions menu. Press{" "}
+          <KeyCombo keys={["⌘", "⇧", "X"]} /> on a file and pick the script. It
+          receives the path as <code className="font-mono text-sm text-gray-900">$1</code>,
+          and what it prints is shown when it finishes.
         </p>
 
+        <div className="mt-16">
+          <MediaFrame
+            clip={assets.actions}
+            alt="Running a Resize For Web script on dashboard.png from the actions menu"
+            fallback={null}
+          />
+        </div>
+
         <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-16">
+          <div className="min-w-0">
+            <p className="text-xs font-mono uppercase tracking-widest text-gray-400">
+              The script in the clip
+            </p>
+            <pre className="mt-6 overflow-x-auto rounded-xl bg-[#0a0a0a] p-5 font-mono text-xs leading-relaxed text-gray-300">
+              <code>{exampleScript}</code>
+            </pre>
+          </div>
+
           <div>
             <p className="text-xs font-mono uppercase tracking-widest text-gray-400">
               Bundled with the app
@@ -45,32 +67,6 @@ export default function Actions() {
               ))}
             </ul>
           </div>
-
-          <MediaFrame
-            src={assets.actions}
-            alt="The HomeRun actions menu"
-            width={2000}
-            height={1250}
-            fallback={
-              <div>
-                <div
-                  aria-hidden
-                  className="overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0a] p-5 shadow-2xl"
-                >
-                  <p className="font-mono text-xs text-gray-500">
-                    ~/.config/HomeRun/actions/backup_to_r2.sh
-                  </p>
-                  <pre className="mt-4 overflow-x-auto font-mono text-xs leading-relaxed text-gray-300">
-                    <code>{`#!/bin/bash
-# $1 is the path of the selected file.
-rclone copy "$1" r2:backups/
-osascript -e 'display notification "Backed up"'`}</code>
-                  </pre>
-                </div>
-                <MockHint compact />
-              </div>
-            }
-          />
         </div>
       </div>
     </section>

@@ -3,8 +3,9 @@ import Hero from "@/components/Hero";
 import Demo from "@/components/Demo";
 import Features from "@/components/Features";
 import Actions from "@/components/Actions";
-import MacNative from "@/components/MacNative";
+import More from "@/components/More";
 import Config from "@/components/Config";
+import Install from "@/components/Install";
 import OpenSource from "@/components/OpenSource";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
@@ -18,8 +19,9 @@ export default function Home() {
         <Demo />
         <Features />
         <Actions />
-        <MacNative />
+        <More />
         <Config />
+        <Install />
         <OpenSource />
         <FAQ />
       </main>

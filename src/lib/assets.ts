@@ -1,26 +1,39 @@
+export type Clip = {
+  /** H.264 / 音声なし */
+  video: string;
+  /** 再生前と「視差効果を減らす」設定のときに見える静止画 */
+  poster: string;
+};
+
+function clip(name: string): Clip {
+  return { video: `/demo/${name}.mp4`, poster: `/demo/${name}.webp` };
+}
+
 /**
- * 素材が届いたらこのファイルだけを差し替える。
- * `null` の間は `MediaFrame` が CSS モックを描画するので、ページは壊れない。
- * 各素材の仕様は ASSETS.md を参照。
+ * 素材を差し替えるときはこのファイルだけを触る。
+ * `null` にすると `MediaFrame` が CSS モックを描画するので、ページは壊れない。
+ * 映像は HomeRun リポジトリの README と同じもの。作り方は ASSETS.md を参照。
  */
 export const assets = {
-  // 例: "/demo/homerun-demo.mp4"
-  demoVideo: null as string | null,
-  // 例: "/demo/homerun-demo-poster.png"
-  demoPoster: null as string | null,
+  demo: clip("hero") as Clip | null,
 
-  // src/lib/features.ts の feature.id に対応する。例: "/features/01-navigation.png"
+  // src/lib/features.ts の feature.id に対応する
   features: {
-    navigation: null,
-    jump: null,
-    find: null,
-    preview: null,
-    fileops: null,
-  } as Record<string, string | null>,
+    rank: clip("rank"),
+    stack: clip("stack"),
+    find: clip("find"),
+    jump: clip("jump"),
+    grid: clip("grid"),
+  } as Record<string, Clip | null>,
 
-  // 例: "/features/actions.png"
-  actions: null as string | null,
+  actions: clip("actions") as Clip | null,
 
-  // OGP 画像。1200x630。ASSETS.md の D を参照
+  // OGP 画像。1200x630。ASSETS.md を参照
   og: "/og.png",
 };
+
+/** 映像に映っている HomeRun のバージョン。撮り直したときだけ変える */
+export const clipVersion = "1.4.0";
+
+/** 映像の実寸法 (px)。読み込み前に確保する箱の比率になる */
+export const clipSize = { width: 1600, height: 900 } as const;

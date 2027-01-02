@@ -1,36 +1,33 @@
 import { site } from "@/lib/site";
 
-/** Trimmed from ../HomeRun/config/default_config.toml — keep the two in sync. */
+/** An example, not the defaults. Keys follow ../HomeRun/config/default_config.toml. */
 const configExcerpt = `# ~/.config/HomeRun/config.toml
 
-[defaults]
-sort_by = "frecency"   # name | modified | size | created | frecency
-dirs_first = true
+[global_shortcut]
+toggle = "alt+space"
 
-# Per-directory overrides fall back to [defaults].
-[directories."~/Downloads"]
-sort_by = "modified"
+# name | modified | size | created | frecency
+[directories."~/Projects"]
+sort_by = "frecency"
 sort_order = "desc"
 
 # Press g, then a key, to jump.
 [jumps]
-h = "~/"
+p = "~/Projects"
 w = "~/Downloads"
-d = "~/Documents"
-c = "~/.config"
+
+[favorites]
+directories = ["~/Documents", "iCloud Drive"]
 
 [keybindings]
 quick_look = "space"
-inline_search = "cmd+f"
 fuzzy_finder = "cmd+shift+f"
-open_in_terminal = "cmd+t"
-actions = "cmd+shift+x"
 
 [terminal]
 app = "Ghostty"        # Terminal | iTerm | Warp | Ghostty
 
 [folder_colors]
-"~/Documents" = "blue"`;
+"~/Projects" = "orange"`;
 
 /** Line-level colouring — enough for a config excerpt, no highlighter dependency. */
 function ConfigLine({ line }: { line: string }) {
@@ -71,17 +68,19 @@ export default function Config() {
               Configuration
             </p>
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-gray-900 md:text-5xl">
-              One file. Every key.
+              One file for all of it
             </h2>
             <p className="mt-6 leading-relaxed text-gray-500">
-              Every shortcut, every jump target, and every sort order lives in a
-              single TOML file. Rebind anything, set a different sort per
+              Hotkeys, jump targets, favorites, colors and sort orders live in a
+              single TOML file. Rebind the shortcuts, set a different sort per
               directory, point <code className="font-mono text-sm text-gray-900">⌘T</code>{" "}
               at your terminal of choice, and tint the folders you use most.
             </p>
             <p className="mt-6 leading-relaxed text-gray-500">
-              The file is created on first launch and it is yours — plain text,
-              easy to keep in your dotfiles repo, no hidden state.
+              The file is created on first launch. Press{" "}
+              <code className="font-mono text-sm text-gray-900">⌘,</code> to open
+              it, and restart HomeRun after editing. It is plain text, so it fits
+              in your dotfiles repo.
             </p>
             <p className="mt-6 text-sm text-gray-400">
               HomeRun {site.version} · macOS {site.minMacOS}+

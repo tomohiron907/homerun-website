@@ -4,104 +4,40 @@ import AppWindow, { MockHint } from "./AppWindow";
 import MediaFrame from "./MediaFrame";
 import { KeyCombo } from "./Kbd";
 
-/** The mock shown for a feature until its screenshot lands (see ASSETS.md §B). */
-function FeatureMock({ id }: { id: string }) {
-  switch (id) {
-    case "jump":
-      return (
-        <AppWindow
-          path="~/"
-          query="g"
-          cursor={1}
-          rows={[
-            { name: "gh  →  ~", kind: "dir" },
-            { name: "gw  →  ~/Downloads", kind: "dir" },
-            { name: "gd  →  ~/Documents", kind: "dir" },
-            { name: "gc  →  ~/.config", kind: "dir" },
-          ]}
-        />
-      );
-    case "find":
-      return (
-        <AppWindow
-          path="Global fuzzy finder"
-          query="hmrn"
-          cursor={0}
-          rows={[
-            { name: "~/Projects/homerun", kind: "dir" },
-            { name: "~/Projects/homerun/README.md", kind: "file" },
-            { name: "~/Documents/homerun-notes.md", kind: "file" },
-            { name: "~/Downloads/HomeRun.dmg", kind: "file" },
-          ]}
-        />
-      );
-    case "preview":
-      return (
-        <AppWindow
-          path="~/Pictures"
-          cursor={2}
-          rows={[
-            { name: "2026-01", kind: "dir", meta: "84 items" },
-            { name: "2026-02", kind: "dir", meta: "51 items" },
-            { name: "cover.png", kind: "file", meta: "2.4 MB" },
-            { name: "diagram.pdf", kind: "file", meta: "310 KB" },
-            { name: "sketch.heic", kind: "file", meta: "1.8 MB" },
-          ]}
-        />
-      );
-    case "fileops":
-      return (
-        <AppWindow
-          path="~/Downloads"
-          cursor={1}
-          rows={[
-            { name: "invoice.pdf", kind: "file", meta: "88 KB" },
-            { name: "report-final.pdf", kind: "file", meta: "1.1 MB" },
-            { name: "archive.zip", kind: "file", meta: "24 MB" },
-            { name: "installer.dmg", kind: "file", meta: "96 MB" },
-          ]}
-        />
-      );
-    default:
-      return <AppWindow path="~/" cursor="walk" />;
-  }
-}
-
-function FeatureBlock({ feature, index }: { feature: Feature; index: number }) {
-  const flipped = index % 2 === 1;
-
+function FeatureBlock({ feature }: { feature: Feature }) {
   return (
-    <div className="grid items-center gap-12 md:grid-cols-2 md:gap-16">
-      <div className={flipped ? "md:order-2" : undefined}>
-        <p className="text-xs font-mono uppercase tracking-widest text-gray-400">
-          {feature.number} — {feature.subtitle}
-        </p>
-        <h3 className="mt-4 text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">
-          {feature.title}
-        </h3>
-        <p className="mt-5 leading-relaxed text-gray-500">{feature.body}</p>
+    <div>
+      <div className="grid gap-8 md:grid-cols-[1fr_minmax(0,17rem)] md:gap-16">
+        <div>
+          <h3 className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">
+            {feature.title}
+          </h3>
+          <p className="mt-4 max-w-2xl leading-relaxed text-gray-500">
+            {feature.body}
+          </p>
+        </div>
 
-        <dl className="mt-8 space-y-3">
-          {feature.shortcuts.map((shortcut) => (
-            <div key={shortcut.label} className="flex items-baseline gap-4">
-              <dt className="w-28 shrink-0">
-                <KeyCombo keys={shortcut.keys} />
-              </dt>
-              <dd className="text-sm text-gray-500">{shortcut.label}</dd>
-            </div>
-          ))}
-        </dl>
+        {feature.shortcuts.length > 0 && (
+          <dl className="space-y-3 md:pt-2">
+            {feature.shortcuts.map((shortcut) => (
+              <div key={shortcut.label} className="flex items-baseline gap-4">
+                <dt className="w-24 shrink-0">
+                  <KeyCombo keys={shortcut.keys} />
+                </dt>
+                <dd className="text-sm text-gray-500">{shortcut.label}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </div>
 
-      <div className={flipped ? "md:order-1" : undefined}>
+      <div className="mt-10">
         <MediaFrame
-          src={assets.features[feature.id] ?? null}
-          alt={`${feature.title} in HomeRun`}
-          width={2000}
-          height={1250}
+          clip={assets.features[feature.id] ?? null}
+          alt={feature.alt}
           fallback={
             <div>
-              <FeatureMock id={feature.id} />
+              <AppWindow path="~/" cursor="walk" />
               <MockHint compact />
             </div>
           }
@@ -123,8 +59,8 @@ export default function Features() {
         </h2>
 
         <div className="mt-20 space-y-28">
-          {features.map((feature, i) => (
-            <FeatureBlock key={feature.id} feature={feature} index={i} />
+          {features.map((feature) => (
+            <FeatureBlock key={feature.id} feature={feature} />
           ))}
         </div>
       </div>

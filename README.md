@@ -33,10 +33,10 @@ src/
     globals.css         CrossLayer 共通トークン + キーキャップ/歩行アニメ
   lib/
     site.ts             URL・数値の唯一の出どころ。TODO(release) はここだけ
-    assets.ts           画像/動画パス。null = 未提供 → CSS モックにフォールバック
-    features.ts         機能 5 種・同梱アクション・FAQ のデータ
-  components/           Nav Hero Demo Features Actions MacNative Config OpenSource FAQ Footer
-                        + Kbd GitHubButton DownloadButton AppWindow MediaFrame
+    assets.ts           映像パス。null = 未提供 → CSS モックにフォールバック
+    features.ts         機能・同梱アクション・FAQ のデータ。HomeRun の README と内容を合わせる
+  components/           Nav Hero Demo Features Actions More Config Install OpenSource FAQ Footer
+                        + Kbd GitHubButton DownloadButton AppWindow MediaFrame ClipPlayer
 public/CNAME            homerun.crosslayer.co.jp
 ```
 
@@ -71,7 +71,7 @@ Cloudflare の Next.js フレームワークプリセットは **使ってはい
 
 | ファイル | 内容 |
 |---|---|
-| [`ASSETS.md`](./ASSETS.md) | 用意すべき画像・動画の仕様（ファイル名 / 解像度 / 尺 / 撮影注意） |
+| [`ASSETS.md`](./ASSETS.md) | 映像と OGP 画像の仕様、作り直し方 |
 | [`RELEASE-CHECKLIST.md`](./RELEASE-CHECKLIST.md) | 公開までに残っている作業。プレースホルダ・DNS・法務・アプリ側 |
 | [`AGENTS.md`](./AGENTS.md) / [`CLAUDE.md`](./CLAUDE.md) | コーディングエージェント向けのルール |
 

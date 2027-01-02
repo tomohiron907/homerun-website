@@ -4,6 +4,7 @@ import GitHubButton from "./GitHubButton";
 const links = [
   { href: "#features", label: "Features" },
   { href: "#actions", label: "Actions" },
+  { href: "#install", label: "Install" },
   { href: "#open-source", label: "Open source" },
   { href: "#faq", label: "FAQ" },
 ];

@@ -1,33 +1,36 @@
-import { assets } from "@/lib/assets";
+import { assets, clipVersion } from "@/lib/assets";
+import { navigationKeys } from "@/lib/features";
 import AppWindow, { MockHint } from "./AppWindow";
+import { KeyCombo } from "./Kbd";
 import MediaFrame from "./MediaFrame";
 
 export default function Demo() {
   return (
     <section className="mx-auto max-w-5xl px-6 pb-32">
       <MediaFrame
-        src={assets.demoVideo}
-        poster={assets.demoPoster}
-        kind="video"
-        alt="HomeRun being driven entirely from the keyboard"
-        width={1600}
-        height={900}
+        clip={assets.demo}
+        alt="Moving through folders with H, J, K and L, previewing an image with space, then hiding HomeRun"
         fallback={
           <div>
-            <AppWindow
-              path="~/Projects"
-              cursor="walk"
-              rows={[
-                { name: "homerun", kind: "dir", meta: "12 items" },
-                { name: "crosslayer-website", kind: "dir", meta: "9 items" },
-                { name: "notes", kind: "dir", meta: "31 items" },
-                { name: "README.md", kind: "file", meta: "6 KB" },
-              ]}
-            />
+            <AppWindow path="~/" cursor="walk" />
             <MockHint />
           </div>
         }
       />
+      <dl className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-4">
+        {navigationKeys.map((shortcut) => (
+          <div key={shortcut.label} className="flex items-baseline gap-3">
+            <dt>
+              <KeyCombo keys={shortcut.keys} />
+            </dt>
+            <dd className="text-sm text-gray-500">{shortcut.label}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-8 text-center text-xs text-gray-400">
+        The clips on this page show the HomeRun {clipVersion} interface with
+        sample files, on a drawn desktop.
+      </p>
     </section>
   );
 }

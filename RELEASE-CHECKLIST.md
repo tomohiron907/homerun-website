@@ -50,22 +50,18 @@ grep -rn "TODO(release)" src   # → 0 件
 
 ## 2. 素材
 
-仕様は `ASSETS.md`。投入は `src/lib/assets.ts` の該当行を `null` から実パスに変えるだけ。
+仕様は `ASSETS.md`。
 
-- [ ] **A. デモ動画** `public/demo/homerun-demo.mp4` + ポスター → `assets.demoVideo` / `assets.demoPoster`
-- [ ] **B. 機能スクショ ×5** `public/features/01-navigation.png` … `05-fileops.png` → `assets.features.*`
-- [ ] **C. Actions スクショ** `public/features/actions.png` → `assets.actions`
+- [x] デモ映像と機能の映像（計 7 本）— HomeRun の README と同じものを投入済み
 - [x] **D-1. `public/og.png`** — 生成済み（1200×630）。作り方と意図は `scripts/og.md`。
       LP のヒーローと同じ文言・同じ白基調にしてある
 - [x] D-2. ファビコン / Apple touch icon — `src/app/icon.png`（256px）と
       `src/app/apple-icon.png`（180px）。Next の file convention なので `<link>` は自動で入る。
       `favicon.ico` と `public/icon.png` は**作らない**（前者は不要、後者は
       app-dir 側と `/icon.png` が衝突するため）
-- [ ] 素材に実名・個人情報・機密ファイル名が写り込んでいないか、投入前に目視確認した
+- [x] 素材に実名・個人情報・機密ファイル名が写り込んでいないか、投入前に目視確認した
 
-残るブロッカーは無い。A / B / C は未投入でも CSS モックが出るので **公開は可能**。ただし A（デモ動画）は
-販売ドキュメントが「無いと Vim スタイルの価値が伝わらない」と明記しているので、
-実質的に launch 必須と考えたほうがよい。
+残るブロッカーは無い。
 
 ---
 
